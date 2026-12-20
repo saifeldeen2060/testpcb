@@ -1,0 +1,61 @@
+:root {
+  --mask: #0f4a3a; --mask-2: #1c6a55; --copper: #b9852c; --paper: #eaeee9; --card: #f7f9f6;
+  --ink: #14211c; --muted: #5c6b64; --line: #cdd6cf;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Segoe UI", sans-serif; display: block; }
+#root { max-width: none; margin: 0; padding: 0; text-align: left; }
+
+.top { background: var(--mask); color: #eef5f0; padding: 28px 24px 24px; border-bottom: 4px solid var(--copper); }
+.top h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; }
+.top p { margin: 6px 0 0; color: #b9d3c6; max-width: 60ch; }
+
+.layout { max-width: 1180px; margin: 0 auto; padding: 22px 16px 48px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+h2 { margin: 0 0 10px; font-size: 18px; }
+
+.drop { display: grid; place-items: center; min-height: 300px; border: 2px dashed var(--mask-2); border-radius: 8px; text-align: center; padding: 20px; cursor: pointer; color: var(--muted); }
+.drop.over { background: #dcebe3; }
+.drop b { color: var(--mask); font-size: 20px; }
+.canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #000; }
+
+.photo-list { display: flex; gap: 10px; overflow-x: auto; padding: 12px 2px 4px; }
+.photo-item { flex: 0 0 150px; display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; gap: 2px 8px; align-items: center; padding: 7px; color: var(--ink); background: #fff; border: 1px solid var(--line); text-align: left; }
+.photo-item.selected { border-color: var(--mask); box-shadow: 0 0 0 2px var(--mask); }
+.photo-item img { grid-row: span 2; width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
+.photo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.photo-status { color: var(--muted); font-size: 11px; text-transform: capitalize; }
+.photo-status.done { color: #17613a; }
+.photo-status.error { color: #9a2a17; }
+.result-file { margin: 0 0 8px; color: var(--muted); overflow-wrap: anywhere; font-size: 14px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+.bar label { font-weight: 600; }
+input[type=range] { accent-color: var(--mask); width: 180px; }
+button { font: 600 15px "Segoe UI", sans-serif; background: var(--mask); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.ghost { background: transparent; color: var(--mask); border: 1px solid var(--mask); }
+button:focus-visible, input:focus-visible, .drop:focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
+.msg { color: #9a2a17; font-weight: 600; margin-top: 8px; }
+
+.verdict { margin: 0 0 12px; padding: 12px 14px; border-radius: 8px; font-weight: 700; font-size: 18px; background: #e4e9e5; color: var(--muted); }
+.verdict.pass { background: #d6efdf; color: #17613a; }
+.verdict.fail { background: #f8dcd6; color: #9a2a17; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--c); background: #fff; border-radius: 999px; padding: 5px 12px 5px 8px; font-size: 14px; color: var(--ink); }
+.chip i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.chip span { background: var(--c); color: #fff; border-radius: 999px; padding: 0 8px; font-size: 13px; min-width: 22px; text-align: center; }
+.chip.off { opacity: .4; background: transparent; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 4px 6px; }
+td { padding: 6px; border-bottom: 1px solid #e3e9e4; }
+tr.row { cursor: pointer; }
+tr.row:hover, tr.row.hl { background: #e3ece6; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.bw { background: #dfe6e1; border-radius: 4px; height: 7px; width: 70px; display: inline-block; vertical-align: middle; }
+.bw u { display: block; height: 100%; border-radius: 4px; background: var(--mask-2); }
+.empty { color: var(--muted); }
