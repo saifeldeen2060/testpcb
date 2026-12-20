@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/pcb-defect-inspector/',
+  base: '/testpcb/',
   optimizeDeps: {
     exclude: ['onnxruntime-web'],
   },
